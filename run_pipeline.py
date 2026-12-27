@@ -4,7 +4,7 @@ import logging
 import sys
 
 from etl.extract import extract_city
-from etl.load import load_to_db
+from etl.load import export_cleaned_csv, load_to_db
 from etl.transform import transform
 from etl.validate import validate_records
 
@@ -20,6 +20,7 @@ CITIES = {
 }
 START, END = "2020-01-01", "2025-12-31"
 DB_PATH = "data/weather.db"
+CSV_PATH = "data/cleaned_weather.csv"
 
 
 def run_pipeline():
@@ -42,6 +43,8 @@ def run_pipeline():
 
     df = transform(all_valid)  # 3. transform
     loaded, in_table = load_to_db(df, DB_PATH)  # 4. load
+    exported = export_cleaned_csv(DB_PATH, CSV_PATH)
+    logger.info("Exported %d cleaned rows to %s", exported, CSV_PATH)
     logger.info(
         "Done: %d rows loaded, %d rows now in table, %d rejected, failed cities: %s",
         loaded, in_table, total_rejected, failed or "none",

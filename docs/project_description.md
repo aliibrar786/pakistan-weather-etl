@@ -17,7 +17,7 @@ The pipeline will have four main steps:
 1. **Extract:** Request weather data from the API for each city. Use a timeout and retry failed requests up to three times. Save the original JSON responses.
 2. **Validate:** Use Pydantic to check the records. For example, check that temperatures are within the project's chosen range of -20°C to 55°C, precipitation is not negative, and dates are valid. Save rejected records to a CSV file and record the problems in a log.
 3. **Transform:** Use pandas to handle missing values, remove duplicate records, correct data types, and create extra columns such as average temperature, year, month, and season.
-4. **Load:** Save the cleaned and validated records in a SQLite database.
+4. **Load:** Save the cleaned and validated records in a SQLite database and export the cleaned table to `data/cleaned_weather.csv`.
 
 ## 4. Where the Data Will Be Stored
 
