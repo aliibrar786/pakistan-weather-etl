@@ -5,4 +5,4 @@ streamlit
 altair
 matplotlib
 seaborn
-python-dotenv
+pydantic-settings>=2,<3
