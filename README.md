@@ -17,9 +17,12 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The project includes a `.env` file containing only the public Open-Meteo archive URL
-(no API key is required). `etl/extract.py` reads `OPEN_METEO_API_URL` from this file
-using python-dotenv. Do not add credentials or private values to the tracked file.
+Copy the provided `.env.example` to a local `.env` (PowerShell:
+`Copy-Item .env.example .env` on first setup only). The Open-Meteo archive is public
+and needs no API key. `etl/extract.py` uses pydantic-settings (`BaseSettings` with
+`SettingsConfigDict`) to read and validate `OPEN_METEO_API_URL` as an HTTP(S) URL.
+The local `.env` is ignored by Git; only the public example is tracked. Never put
+secrets in the example file.
 
 ## Run
 ```

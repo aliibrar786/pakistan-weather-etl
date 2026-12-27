@@ -2,19 +2,27 @@
 
 import json
 import logging
-import os
 import time
 from pathlib import Path
 
 import requests
-from dotenv import load_dotenv
+from pydantic import AnyHttpUrl
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
-API_URL = os.getenv("OPEN_METEO_API_URL")
-if not API_URL:
-    raise RuntimeError("Set OPEN_METEO_API_URL in the project .env file.")
+class Settings(BaseSettings):
+    """Read and validate the public API endpoint from the local .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[1] / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+    open_meteo_api_url: AnyHttpUrl
+
+
+API_URL = str(Settings().open_meteo_api_url)
 DAILY_VARS = (
     "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max"
 )

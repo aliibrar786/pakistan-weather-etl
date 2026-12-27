@@ -1,8 +1,9 @@
 __pycache__/
-# Keep private environment files ignored; the tracked .env contains only a public URL.
+# Keep local environment files out of Git; only the example is tracked.
 .env
 .env.local
 .env.*
+!.env.example
 .vscode/
 data/raw/
 data/rejected/
