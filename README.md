@@ -17,6 +17,10 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+The project includes a `.env` file containing only the public Open-Meteo archive URL
+(no API key is required). `etl/extract.py` reads `OPEN_METEO_API_URL` from this file
+using python-dotenv. Do not add credentials or private values to the tracked file.
+
 ## Run
 ```
 python run_pipeline.py          # builds data/weather.db (needs internet)

@@ -1,5 +1,8 @@
 __pycache__/
+# Keep private environment files ignored; the tracked .env contains only a public URL.
 .env
+.env.local
+.env.*
 .vscode/
 data/raw/
 data/rejected/
