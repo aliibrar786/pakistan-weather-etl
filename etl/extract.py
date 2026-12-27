@@ -2,14 +2,19 @@
 
 import json
 import logging
+import os
 import time
 from pathlib import Path
 
 import requests
+from dotenv import load_dotenv
 
 logger = logging.getLogger(__name__)
 
-API_URL = "https://archive-api.open-meteo.com/v1/archive"
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+API_URL = os.getenv("OPEN_METEO_API_URL")
+if not API_URL:
+    raise RuntimeError("Set OPEN_METEO_API_URL in the project .env file.")
 DAILY_VARS = (
     "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max"
 )
